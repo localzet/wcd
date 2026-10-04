@@ -1,0 +1,18 @@
+services:
+  wcd:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wcd
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SSH_PRIVATE_KEY_PATH=/run/secrets/github_deploy_key
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/repos:/workspace
+      - ~/.ssh/wcd_deploy_key:/run/secrets/github_deploy_key:ro

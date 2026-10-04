@@ -1,0 +1,27 @@
+{
+  "listen_host": "0.0.0.0",
+  "listen_port": 8080,
+  "secret_env": "GITHUB_WEBHOOK_SECRET",
+  "timezone": "Europe/Moscow",
+  "telegram": {
+    "enabled": true,
+    "bot_token_env": "TELEGRAM_BOT_TOKEN",
+    "chat_id_env": "TELEGRAM_CHAT_ID"
+  },
+  "rules": [
+    {
+      "name": "service-main",
+      "repo": "git@github.com:my-org/my-service.git",
+      "branch": "main",
+      "path": "/workspace/my-service",
+      "build": "docker build . -t my-service:latest"
+    },
+    {
+      "name": "frontend-dev",
+      "repo": "git@github.com:my-org/my-frontend.git",
+      "branch": "dev",
+      "path": "/workspace/my-frontend",
+      "build": "./scripts/docker-build.sh"
+    }
+  ]
+}
